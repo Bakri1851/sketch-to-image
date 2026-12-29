@@ -1,0 +1,10 @@
+# Install the CUDA build of torch and torchvision first: https://pytorch.org/get-started/locally/
+diffusers==0.43.0
+transformers
+accelerate
+peft
+gradio==6.34.0
+opencv-python
+lpips
+pandas
+matplotlib
