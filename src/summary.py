@@ -1,4 +1,7 @@
-"""Average the scores at each control strength."""
+"""Average the scores at each control strength.
+
+Run from the project folder, after src.score:  python -m src.summary
+"""
 import pandas as pd
 
 
@@ -13,14 +16,19 @@ def summarise(images, varieties):
       right, wrong, variety   the averages at that strength
       missing                 how many images had no score (right is nan)
     """
-    # 1. Average right and wrong at each strength.
+    # Average right and wrong at each strength.
+    table = images.groupby("strength")[["right", "wrong"]].mean()
 
-  
-    # 2. Average variety at each strength, from the other table.
+    # Average variety, from the other table. Both are indexed by strength, so
+    # pandas matches the rows up.
+    table["variety"] = varieties.groupby("strength")["variety"].mean()
 
-    # 3. Count the missing scores at each strength. Averages skip nan without
-    #    telling you, so this is how you find out.
+    # Averages skip nan without telling you, so count them. True adds up as 1.
+    table["missing"] = images["right"].isna().groupby(images["strength"]).sum()
+    return table
 
-    # 4. Put the four columns into one table and return it.
 
-    raise NotImplementedError("Bakri writes this")
+if __name__ == "__main__":
+    table = summarise(pd.read_csv("results/image_scores.csv"), pd.read_csv("results/variety.csv"))
+    table.to_csv("results/summary.csv")
+    print(table.round(3))
