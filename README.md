@@ -6,7 +6,9 @@ It is built with three pretrained models. No model was trained for this project.
 
 ## Demo
 
-<!-- Add the 15-second recording here: ![Demo](figures/demo.gif) -->
+![Drawing a mug and generating an image from it, twice](figures/demo.gif)
+
+*Drawing is sped up 3 times. Generating is in real time. The first image after starting the app is slower than the rest. The two images use different seeds, at strengths 1.0 and 0.75.*
 
 Runs in 0.92 s per image at 3.5 GB peak GPU memory (RTX 5070 Laptop, 8 GB, 512 x 512, 4 steps).
 
