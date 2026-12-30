@@ -95,7 +95,3 @@ Tests of the measures: `python -m checks.sketch_error`, `checks.variety` and `ch
 - [Stable Diffusion 1.5](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) (CreativeML OpenRAIL-M)
 - [ControlNet 1.1 scribble](https://huggingface.co/lllyasviel/control_v11p_sd15_scribble) (OpenRAIL)
 - [LCM-LoRA for SD 1.5](https://huggingface.co/latent-consistency/lcm-lora-sdv1-5) (OpenRAIL++)
-
-## Who did what
-
-Built by Bakri with a lot of help from Claude, an AI assistant. Bakri wrote the core of the sketch measure, ran everything and did the blind check. Claude wrote most of the other code, tuned the edge settings and drafted this README.
